@@ -18,7 +18,6 @@ declare global {
 }
 
 const greeting = 'أهلاً! أنا كيرو. اسألني أي سؤال، وأنا هنا لمساعدتك.';
-const MEDIAPIPE_VERSION = '0.4.1675469240';
 const scriptUrl = `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js`;
 
 function loadHandsLibrary(): Promise<void> {
