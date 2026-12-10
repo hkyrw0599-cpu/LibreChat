@@ -97,6 +97,7 @@ export default function KiroCompanion() {
   const recognitionRef = useRef<SpeechRecognitionInstance | null>(null);
   const gesturesRef = useRef<LearnedGesture[]>([]);
   const captureNextRef = useRef(false);
+  const captureSamplesRef = useRef<number[][]>([]);
   const pendingVectorRef = useRef<number[] | null>(null);
   const waitingLabelRef = useRef(false);
   const lastMatchRef = useRef('');
@@ -161,6 +162,7 @@ export default function KiroCompanion() {
           const phrase = normalizeText(event.results[i][0].transcript);
           if (phrase.includes('احفظ الحركة دي') || phrase.includes('احفظ الحركه دي') || phrase.includes('علم كيرو الحركة دي')) {
             captureNextRef.current = true;
+            captureSamplesRef.current = [];
             pendingVectorRef.current = null;
             waitingLabelRef.current = false;
             setGestureLabel('ثبّت إيدك للحظة أمام الكاميرا…');
@@ -217,8 +219,15 @@ export default function KiroCompanion() {
         setHandDetected(true);
         const vector = makeVector(points);
         if (captureNextRef.current) {
+          captureSamplesRef.current.push(vector);
+          if (captureSamplesRef.current.length < 8) {
+            setGestureLabel('ثبّت الحركة… عينة ' + captureSamplesRef.current.length + ' من 8');
+            return;
+          }
           captureNextRef.current = false;
-          pendingVectorRef.current = vector;
+          const samples = captureSamplesRef.current;
+          pendingVectorRef.current = vector.map((_, index) => samples.reduce((sum, sample) => sum + sample[index], 0) / samples.length);
+          captureSamplesRef.current = [];
           waitingLabelRef.current = true;
           setGestureLabel('تم التقاط الحركة. قل: «دي معناها…» ثم اسم الأمر.');
           speak('اتسجلت الحركة. قل لي معناها الآن.');
