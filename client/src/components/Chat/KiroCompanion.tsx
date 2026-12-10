@@ -61,6 +61,7 @@ function loadHandsLibrary(): Promise<void> {
       reject(new Error(message));
     };
     const loaded = () => {
+      element.dataset.kiroLoaded = 'true';
       if (window.Hands) {
         if (settled) return;
         settled = true;
