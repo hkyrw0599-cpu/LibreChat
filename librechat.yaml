@@ -14,4 +14,4 @@ endpoints:
         fetch: false
       titleConvo: true
       titleModel: "qwen3:8b"
-      modelDisplayLabel: "Qwen3";
+      modelDisplayLabel: "Qwen3"
