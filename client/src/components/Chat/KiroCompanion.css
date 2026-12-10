@@ -53,3 +53,9 @@
 .kiro-status-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#fbbf24;box-shadow:0 0 8px #fbbf2480}
 .kiro-status-dot.active{background:#34d399;box-shadow:0 0 9px #34d399}
 .kiro-camera.is-open{display:block}
+
+.kiro-learned-gestures{display:flex;flex-direction:column;gap:6px;width:min(100%,300px);margin-top:12px;padding:10px 12px;border:1px solid color-mix(in srgb,#38bdf8 25%,transparent);border-radius:12px;background:color-mix(in srgb,#0f2944 65%,transparent);font-size:12px}
+.kiro-learned-gestures>strong{color:var(--text-primary,#fff);font-size:12px}
+.kiro-learned-gesture{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-top:5px;border-top:1px solid color-mix(in srgb,#94a3b8 18%,transparent)}
+.kiro-learned-gesture span{overflow-wrap:anywhere}
+.kiro-learned-gesture button{border:1px solid #f8717166;border-radius:8px;padding:3px 8px;color:#fca5a5;background:#7f1d1d22;font-size:11px}
