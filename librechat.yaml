@@ -1,17 +1,17 @@
 # KIRO AI model configuration
-# Set OLLAMA_BASE_URL to the reachable Ollama OpenAI-compatible API URL.
-# Local Docker example: http://host.docker.internal:11434/v1
+# Hosted Qwen3 through Groq's OpenAI-compatible API.
+# Store the secret in the deployment environment as GROQ_API_KEY; never commit it.
 version: 1.3.19
 
 endpoints:
   custom:
-    - name: "Qwen3 (Ollama)"
-      apiKey: "ollama"
-      baseURL: "${OLLAMA_BASE_URL}"
+    - name: "Qwen3 (Groq)"
+      apiKey: "${GROQ_API_KEY}"
+      baseURL: "https://api.groq.com/openai/v1"
       models:
         default:
-          - "qwen3:8b"
+          - "qwen/qwen3.8-27b"
         fetch: false
       titleConvo: true
-      titleModel: "qwen3:8b"
+      titleModel: "qwen/qwen3.8-27b"
       modelDisplayLabel: "Qwen3"
