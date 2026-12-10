@@ -1,0 +1,49 @@
+.kiro-companion{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;width:min(100%,420px);min-height:390px;margin:0 auto 1.25rem;isolation:isolate;color:var(--text-primary,#fff)}
+.kiro-orbit{position:absolute;z-index:-1;border:1px solid color-mix(in srgb,#38bdf8 35%,transparent);border-radius:50%;width:280px;height:280px;top:32px;animation:kiro-orbit 18s linear infinite}
+.kiro-orbit-two{width:330px;height:330px;border-color:color-mix(in srgb,#a78bfa 25%,transparent);animation-direction:reverse;animation-duration:26s}
+.kiro-robot{position:relative;width:180px;height:285px;filter:drop-shadow(0 16px 26px #0ea5e933);animation:kiro-float 4s ease-in-out infinite}
+.kiro-aura{position:absolute;inset:35px -25px 25px;background:radial-gradient(ellipse,#38bdf822,transparent 68%);filter:blur(12px)}
+.kiro-antenna{position:absolute;top:0;left:85px;width:10px;height:29px;border-radius:8px;background:linear-gradient(90deg,#64748b,#e2e8f0,#64748b)}
+.kiro-antenna i{position:absolute;top:-6px;left:0;width:10px;height:10px;border-radius:50%;background:#67e8f9;box-shadow:0 0 14px #22d3ee}
+.kiro-head{position:absolute;top:25px;left:27px;width:126px;height:91px;border:3px solid #a5f3fc;border-radius:35px 35px 31px 31px;background:linear-gradient(145deg,#e2f7ff,#94a3b8 58%,#dbeafe);box-shadow:inset 0 0 0 5px #64748b44,0 0 25px #38bdf855}
+.kiro-face{position:absolute;inset:12px 10px 10px;border-radius:25px;background:linear-gradient(140deg,#102b48,#071426);box-shadow:inset 0 0 18px #38bdf844}
+.kiro-ear{position:absolute;top:28px;width:12px;height:34px;border-radius:8px;background:linear-gradient(90deg,#64748b,#e0f2fe);border:1px solid #bae6fd}
+.kiro-ear-left{left:-12px}.kiro-ear-right{right:-12px}
+.kiro-eyes{display:flex;justify-content:space-evenly;padding:17px 7px 0}
+.kiro-eye{position:relative;display:block;width:17px;height:22px;border-radius:50%;background:#67e8f9;box-shadow:0 0 12px #22d3ee;animation:kiro-blink 5s infinite}
+.kiro-eye b{position:absolute;top:4px;left:6px;width:5px;height:7px;border-radius:50%;background:white}
+.kiro-cheek{position:absolute;top:51px;width:12px;height:5px;border-radius:50%;background:#fb7185;opacity:.75;filter:blur(2px)}
+.kiro-cheek-left{left:9px}.kiro-cheek-right{right:9px}
+.kiro-mouth{position:absolute;left:50%;top:52px;transform:translateX(-50%);width:24px;height:7px;border:2px solid #67e8f9;border-top:0;border-radius:0 0 18px 18px;box-shadow:0 4px 9px #22d3ee55}
+.kiro-mouth i{display:none}
+.kiro-robot.is-speaking .kiro-mouth{height:17px;top:48px;border:2px solid #67e8f9;border-radius:45%;background:#0ea5e955;animation:kiro-talk .16s ease-in-out infinite alternate}
+.kiro-neck{position:absolute;top:112px;left:78px;width:24px;height:16px;background:linear-gradient(90deg,#64748b,#e2e8f0,#64748b);border-radius:5px}
+.kiro-body{position:absolute;top:125px;left:48px;width:84px;height:89px;border:3px solid #bae6fd;border-radius:24px 24px 18px 18px;background:linear-gradient(145deg,#dbeafe,#64748b 70%,#cbd5e1);box-shadow:inset 0 0 0 5px #33415555,0 0 20px #38bdf833}
+.kiro-core{position:absolute;top:18px;left:23px;width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#67e8f9,#0369a1);color:white;font-weight:900;box-shadow:0 0 17px #22d3ee}
+.kiro-body-line{position:absolute;bottom:10px;left:25px;width:28px;height:3px;border-radius:3px;background:#38bdf8}
+.kiro-arm{position:absolute;top:137px;width:17px;height:69px;border:3px solid #bae6fd;border-radius:12px;background:linear-gradient(90deg,#64748b,#e2e8f0);transform-origin:top center}
+.kiro-arm i{position:absolute;bottom:-9px;left:-3px;width:18px;height:18px;border-radius:50%;background:#94a3b8;border:2px solid #dbeafe}
+.kiro-arm-left{left:29px;transform:rotate(15deg)}.kiro-arm-right{right:29px;transform:rotate(-15deg)}
+.kiro-hip{position:absolute;top:208px;left:60px;width:60px;height:15px;border-radius:8px;background:linear-gradient(90deg,#64748b,#e2e8f0,#64748b)}
+.kiro-leg{position:absolute;top:218px;width:20px;height:45px;border:3px solid #bae6fd;border-radius:10px;background:linear-gradient(90deg,#64748b,#cbd5e1)}
+.kiro-leg-left{left:63px}.kiro-leg-right{right:63px}
+.kiro-foot{position:absolute;top:258px;width:34px;height:12px;border-radius:10px 10px 6px 6px;background:linear-gradient(90deg,#64748b,#e2e8f0);border:1px solid #bae6fd}
+.kiro-foot-left{left:53px}.kiro-foot-right{right:53px}
+.kiro-platform{position:absolute;bottom:0;left:27px;width:126px;height:10px;border-radius:50%;background:#38bdf855;filter:blur(5px)}
+.kiro-companion-copy{display:flex;align-items:center;gap:8px;margin-top:9px;font-size:14px;font-weight:700;letter-spacing:.14em}
+.kiro-companion-copy small{font-size:12px;font-weight:400;letter-spacing:0;color:var(--text-secondary,#94a3b8)}
+.kiro-live-dot{width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 9px #34d399}
+.kiro-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:12px}
+.kiro-action{border:1px solid color-mix(in srgb,#38bdf8 40%,transparent);border-radius:999px;padding:8px 14px;font-size:12px;background:color-mix(in srgb,#0f2944 75%,transparent);color:inherit;transition:background .2s,transform .2s}
+.kiro-action:hover{background:#075985;transform:translateY(-1px)}
+.kiro-action-primary{background:#075985;color:white}
+.kiro-camera{display:none;width:min(100%,260px);margin-top:12px;overflow:hidden;border:1px solid #38bdf866;border-radius:14px;background:#020617}
+.kiro-camera.is-open{display:block}.kiro-camera video{display:block;width:100%;max-height:180px;object-fit:cover;transform:scaleX(-1)}
+.kiro-camera-error{max-width:300px;margin:8px 0 0;text-align:center;font-size:12px;color:#fca5a5}
+.kiro-caption{margin:8px 0 0;font-size:12px;color:var(--text-secondary,#94a3b8)}
+@keyframes kiro-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes kiro-orbit{to{transform:rotate(360deg)}}
+@keyframes kiro-blink{0%,45%,49%,100%{transform:scaleY(1)}47%,48%{transform:scaleY(.08)}}
+@keyframes kiro-talk{from{transform:translateX(-50%) scaleY(.55)}to{transform:translateX(-50%) scaleY(1.2)}}
+@media(prefers-reduced-motion:reduce){.kiro-orbit,.kiro-robot,.kiro-eye,.kiro-mouth{animation:none!important}}
+@media(max-width:640px){.kiro-companion{min-height:350px;margin-bottom:.5rem}.kiro-orbit{width:245px;height:245px}.kiro-orbit-two{width:290px;height:290px}.kiro-robot{transform:scale(.9);transform-origin:center top;margin-bottom:-25px}}
