@@ -1,0 +1,31 @@
+services:
+  librechat:
+    build:
+      context: ../..
+      dockerfile: Dockerfile
+      args:
+        NODE_MAX_OLD_SPACE_SIZE: "6144"
+    image: kiro-ai:oracle-free
+    container_name: kiro-ai
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "3080"
+      NODE_ENV: "production"
+      DOMAIN_CLIENT: ${DOMAIN_CLIENT:-http://localhost:3080}
+      DOMAIN_SERVER: ${DOMAIN_SERVER:-http://localhost:3080}
+      MONGO_URI: ${MONGO_URI:?Set MONGO_URI in deploy/oracle-free/.env}
+    ports:
+      - "3080:3080"
+    volumes:
+      - ../../librechat.yaml:/app/librechat.yaml:ro
+      - kiro-data:/app/data
+      - kiro-uploads:/app/uploads
+      - kiro-logs:/app/logs
+
+volumes:
+  kiro-data:
+  kiro-uploads:
+  kiro-logs:
