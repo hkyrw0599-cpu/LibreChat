@@ -31,37 +31,60 @@ const greeting = 'أهلاً! أنا كيرو. اسألني أي سؤال، وأ
 const scriptUrl = 'https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.4.1675469240/hands.js';
 const STORAGE_KEY = 'kiro-ai-learned-gestures-v1';
 
+let handsLibraryPromise: Promise<void> | null = null;
+
 function loadHandsLibrary(): Promise<void> {
   if (window.Hands) return Promise.resolve();
-  let script = document.querySelector<HTMLScriptElement>('script[data-kiro-hands]');
-  return new Promise((resolve, reject) => {
+  if (handsLibraryPromise) return handsLibraryPromise;
+
+  handsLibraryPromise = new Promise((resolve, reject) => {
+    let script = document.querySelector<HTMLScriptElement>('script[data-kiro-hands]');
+    const isExistingScript = script !== null;
     if (!script) {
       script = document.createElement('script');
       script.src = scriptUrl;
       script.async = true;
       script.dataset.kiroHands = 'true';
-      document.head.appendChild(script);
     }
+
     const element = script;
-    const done = () => {
+    let settled = false;
+    const cleanup = () => {
       element.removeEventListener('load', loaded);
       element.removeEventListener('error', failed);
     };
+    const fail = (message: string) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      handsLibraryPromise = null;
+      reject(new Error(message));
+    };
     const loaded = () => {
-      done();
-      if (window.Hands) resolve();
-      else reject(new Error('مكتبة التعرف على اليد لم تكتمل تهيئتها.'));
+      if (window.Hands) {
+        if (settled) return;
+        settled = true;
+        cleanup();
+        resolve();
+      } else {
+        fail('تم تحميل ملف الرؤية لكن مكتبة التعرف على اليد لم تتهيأ.');
+      }
     };
-    const failed = () => {
-      done();
-      reject(new Error('تعذر تحميل مكتبة الرؤية. تحقق من اتصال الإنترنت.'));
-    };
-    if (window.Hands) resolve();
-    else {
-      element.addEventListener('load', loaded, { once: true });
-      element.addEventListener('error', failed, { once: true });
+    const failed = () => fail('تعذر تحميل مكتبة الرؤية. تحقق من اتصال الإنترنت ثم أعد المحاولة.');
+
+    element.addEventListener('load', loaded, { once: true });
+    element.addEventListener('error', failed, { once: true });
+
+    if (window.Hands) {
+      loaded();
+    } else if (isExistingScript && element.dataset.kiroLoaded === 'true') {
+      fail('ملف الرؤية موجود لكن المكتبة غير متاحة. أعد تحميل الصفحة.');
+    } else {
+      if (!isExistingScript) document.head.appendChild(element);
     }
   });
+
+  return handsLibraryPromise;
 }
 
 function normalizeText(value: string): string {
